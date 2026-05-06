@@ -4,7 +4,7 @@ const routes = [
     {
         path: '/',
         name: '',
-        redirect: '/demo'
+        redirect: '/main'
     },
     {
         path: '/demo',

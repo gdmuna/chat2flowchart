@@ -141,7 +141,7 @@ export default {
     data() {
         return {
             theme: 'default',
-            userPrompt: '帮我画一个用户登录流程：用户输入账号密码，系统校验参数，调用登录接口，校验成功后保存 token 并进入首页，失败则提示错误。',
+            userPrompt: '帮我画一个用AI+Mermaid生成流程图的流程',
             diagramCode: DEFAULT_DIAGRAM,
             diagramSvg: '',
             renderError: '',
