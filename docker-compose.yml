@@ -1,0 +1,25 @@
+networks:
+  project:
+    name: project
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: project
+
+services:
+  project-web-xxx:
+    container_name: project-web-xxx
+    image: docker.cnb.cool/gdmuna/template/vue-demo:${IMAGE_VERSION}
+    restart: unless-stopped
+    expose:
+      - 80
+    env_file:
+      - ./.env.production
+    environment:
+      - TZ=Asia/Shanghai
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    networks:
+      - project

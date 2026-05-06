@@ -1,0 +1,16 @@
+{
+    "recommendations": [
+        "dracula-theme.theme-dracula", // Dracula Theme
+        "mhutchie.git-graph", // Git Graph
+        "eamodio.gitlens", // GitLens
+        "w88975.code-translate", // Code Translate
+        "oderwat.indent-rainbow", // indent-rainbow
+        "Tencent-Cloud.coding-copilot", // Tencent-Cloud CodeBuddy
+        "redhat.vscode-yaml", // YAML
+        "dbaeumer.vscode-eslint", // ESLint
+        "esbenp.prettier-vscode", // Prettier
+        "christian-kohler.npm-intellisense", // npm Intellisense
+        "Vue.volar", // Vue - Official
+        "bradlc.vscode-tailwindcss" // Tailwind CSS IntelliSense
+    ]
+}

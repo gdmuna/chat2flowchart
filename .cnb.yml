@@ -1,0 +1,36 @@
+main:
+  push:
+  # pull_request.merged:
+    - services:
+        - docker
+      env:
+        IMAGE_NAME: $CNB_DOCKER_REGISTRY/$CNB_REPO_SLUG_LOWERCASE
+      stages:
+        - name: Generate Timestamp
+          script: |
+            echo -n $(date +%Y%m%d-%H%M%S)
+          exports:
+            info: BUILD_TAG_BY_TIMESTAMP
+        - name: Docker Build
+          script: |
+            docker build \
+            -f ./.ide/Dockerfile \
+            -t $IMAGE_NAME:$BUILD_TAG_BY_TIMESTAMP \
+            -t $IMAGE_NAME:latest \
+            .
+        - name: Docker Push
+          script: |
+            docker push $IMAGE_NAME:$BUILD_TAG_BY_TIMESTAMP && \
+            docker push $IMAGE_NAME:latest
+
+$:
+  vscode:
+    - docker:
+        image: docker.cnb.cool/gdmuna/template/vue-demo:latest
+        # build:
+        #   dockerfile: .ide/Dockerfile
+        #   by:
+        #     - .ide/create_languagepacks
+      services:
+        - vscode
+        - docker
