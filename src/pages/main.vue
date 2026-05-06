@@ -4,7 +4,7 @@
             <div class="brand">
                 <span class="brand-mark">AI</span>
                 <div>
-                    <h1>AI Flowchart Studio</h1>
+                    <h1>Chat2Flowchart</h1>
                     <p>{{ headerMeta }}</p>
                 </div>
             </div>
@@ -81,7 +81,7 @@
                     <span v-else class="state success">{{ notice || 'Ready' }}</span>
                 </div>
 
-                <div ref="previewRef" class="preview-scroll" :class="{ dragging: isDragging }" @pointerdown="startPan" @pointermove="movePan" @pointerup="stopPan" @pointerleave="stopPan" @pointercancel="stopPan">
+                <div ref="previewRef" class="preview-scroll" :class="{ dragging: isDragging }" @pointerdown="startPan" @pointermove="movePan" @pointerup="stopPan" @pointerleave="stopPan" @pointercancel="stopPan" @wheel.prevent="handlePreviewWheel">
                     <div v-if="renderError" class="error-panel">
                         <strong>Mermaid render failed</strong>
                         <pre>{{ renderError }}</pre>
@@ -374,6 +374,30 @@ export default {
         },
         zoomOut() {
             this.zoom = Math.max(0.4, Number((this.zoom - 0.1).toFixed(2)));
+        },
+        handlePreviewWheel(event) {
+            if (this.renderError) {
+                return;
+            }
+
+            const previousZoom = this.zoom;
+            const zoomDelta = event.deltaY > 0 ? -0.08 : 0.08;
+            const nextZoom = Math.min(2.5, Math.max(0.3, Number((previousZoom + zoomDelta).toFixed(2))));
+
+            if (nextZoom === previousZoom) {
+                return;
+            }
+
+            const rect = event.currentTarget.getBoundingClientRect();
+            const pointerX = event.clientX - rect.left - rect.width / 2;
+            const pointerY = event.clientY - rect.top - rect.height / 2;
+            const scaleRatio = nextZoom / previousZoom;
+
+            this.pan = {
+                x: pointerX - (pointerX - this.pan.x) * scaleRatio,
+                y: pointerY - (pointerY - this.pan.y) * scaleRatio
+            };
+            this.zoom = nextZoom;
         },
         fitZoom() {
             this.zoom = 1;
@@ -691,9 +715,21 @@ export default {
     min-height: 0;
     overflow: auto;
     padding: 28px;
+    background-color: #f8fafc;
+    background-image: radial-gradient(circle, rgba(100, 116, 139, 0.32) 1px, transparent 1px);
+    background-position: 0 0;
+    background-size: 18px 18px;
     cursor: grab;
     touch-action: none;
     user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.preview-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
 }
 
 .preview-scroll.dragging {
