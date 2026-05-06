@@ -14,6 +14,15 @@ const routes = [
             title: '示例页面',
             freeAuth: true
         }
+    },
+    {
+        path: '/main',
+        name: 'main',
+        component: () => import('../pages/main.vue'),
+        meta: {
+            title: '示例页面',
+            freeAuth: true
+        }
     }
 ];
 
