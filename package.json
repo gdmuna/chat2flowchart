@@ -23,8 +23,12 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
+        "dev:tauri": "vite --host 127.0.0.1 --port 8081 --strictPort",
         "build": "vite build",
         "preview": "vite preview",
+        "tauri": "tauri",
+        "tauri:dev": "tauri dev",
+        "tauri:build": "tauri build",
         "eslint": "eslint . --fix",
         "prettier": "prettier . --write",
         "prepare": "husky install",
@@ -56,6 +60,7 @@
         "@fortawesome/free-solid-svg-icons": "^6.7.2",
         "@fortawesome/vue-fontawesome": "^3.0.8",
         "@tailwindcss/vite": "^4.0.15",
+        "@tauri-apps/api": "^2.11.0",
         "mermaid": "^11.14.0",
         "pinia": "^3.0.1",
         "tailwindcss": "^4.0.15",
@@ -63,6 +68,7 @@
         "vue-router": "4"
     },
     "devDependencies": {
+        "@tauri-apps/cli": "^2.11.1",
         "@vitejs/plugin-vue": "^5.2.1",
         "daisyui": "^5.0.9",
         "eslint": "^9.23.0",

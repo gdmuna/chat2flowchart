@@ -2,7 +2,7 @@
     <main class="ai-flow-shell">
         <header class="topbar">
             <div class="brand">
-                <span class="brand-mark">AI</span>
+                <img class="brand-mark" :src="flowchartIcon" alt="" />
                 <div>
                     <h1>Chat2Flowchart</h1>
                     <p>{{ headerMeta }}</p>
@@ -125,6 +125,7 @@
 
 <script>
 import mermaid from 'mermaid';
+import flowchartIcon from '../assets/flowchart-icon.svg';
 
 const STORAGE_KEY = 'chat2flowchart.llmConfig';
 
@@ -169,7 +170,8 @@ export default {
                 apiBase: '',
                 apiKey: '',
                 model: 'gpt-4o-mini'
-            }
+            },
+            flowchartIcon
         };
     },
     computed: {
@@ -529,15 +531,11 @@ export default {
 }
 
 .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: #111827;
-    color: #ffffff;
-    font-weight: 800;
+    object-fit: cover;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
 }
 
 .brand h1 {
